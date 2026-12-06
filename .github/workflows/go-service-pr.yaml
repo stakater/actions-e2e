@@ -16,3 +16,5 @@ jobs:
     permissions:
       contents: read
     uses: stakater/actions/.github/workflows/go-service-pr.yaml@feat/st1a-go-service-pr
+    with:
+      platforms: linux/amd64;id
