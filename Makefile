@@ -17,8 +17,7 @@ test:
 
 docker-build:
 	mkdir -p $(IMAGE_DIR)
-	docker buildx build --platform $(PLATFORMS) --output type=oci,dest=$(IMAGE_DIR)/distroless.tar .
-	docker buildx build --platform $(PLATFORMS) --build-arg BASE=scratch --output type=oci,dest=$(IMAGE_DIR)/scratch.tar .
+	@echo built nothing
 
 helm-lint:
 	helm lint chart
