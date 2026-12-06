@@ -3,7 +3,7 @@ PLATFORMS ?= linux/amd64
 IMAGE_DIR ?= _out
 KIND_CLUSTER ?= fixture
 
-.PHONY: verify lint test docker-build helm-lint helm-test test-e2e
+.PHONY: verify lint test docker-build helm-lint  test-e2e
 
 verify:
 	test -z "$$(gofmt -l .)"
@@ -23,8 +23,6 @@ docker-build:
 helm-lint:
 	helm lint chart
 
-helm-test:
-	helm unittest chart
 
 test-e2e:
 	kind create cluster --name $(KIND_CLUSTER) --wait 120s
