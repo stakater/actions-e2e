@@ -6,4 +6,4 @@ tests:
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
-          value: ghcr.io/stakater/actions-e2e:0.1.0
+          value: ghcr.io/stakater/actions-e2e:9.9.9
