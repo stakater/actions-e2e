@@ -13,4 +13,4 @@ jobs:
   spike:
     permissions:
       contents: read
-    uses: stakater/actions/.github/workflows/spike-own-commit.yaml@feat/st0-own-commit
+    uses: stakater/actions/.github/workflows/spike-own-commit.yaml@v0.4.0
