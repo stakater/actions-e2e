@@ -1,0 +1,16 @@
+name: spike-own-commit
+
+# Cross-repository caller for stakater/actions story ST.0 (ADR-008 §5): proves that a
+# reusable workflow in stakater/actions fetches stakater/actions at its own commit
+# (job.workflow_sha), not at this repository's commit.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  spike:
+    permissions:
+      contents: read
+    uses: stakater/actions/.github/workflows/spike-own-commit.yaml@804e402acb52364f7699239beade54423d09247d # v0.4.0
