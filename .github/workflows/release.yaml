@@ -1,0 +1,30 @@
+name: release
+
+# Thin caller of the go-service release standard (stakater/actions story ST.1b). A
+# maintainer dispatches it from the default branch with a version. Pinned to the story
+# branch until the standard is released.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release, e.g. 0.1.0 or 0.2.0-rc.1
+        required: true
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  standard:
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    uses: stakater/actions/.github/workflows/go-service-release.yaml@feat/st1b-go-service-release
+    with:
+      version: ${{ inputs.version }}
+      platforms: linux/amd64,linux/arm64
+      primary-variant: distroless
