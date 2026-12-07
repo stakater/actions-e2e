@@ -1,0 +1,9 @@
+suite: deployment
+templates:
+  - templates/deployment.yaml
+tests:
+  - it: uses the image tag, defaulting to appVersion
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/stakater/actions-e2e:0.1.0

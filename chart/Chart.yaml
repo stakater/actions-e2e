@@ -1,0 +1,5 @@
+apiVersion: v2
+name: fixture
+description: Fixture chart for the go-service standard of stakater/actions.
+version: 0.1.0
+appVersion: "0.1.0"
